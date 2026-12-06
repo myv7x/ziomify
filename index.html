@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#06070a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ziomify" />
+  <title>Ziomify</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" data-theme="liquid-glass" class="app-shell">
+    <!-- Dynamic Album-Art Ambient Backdrop -->
+    <div class="backdrop">
+      <div id="backdrop-img" class="backdrop-img"></div>
+      <div class="backdrop-scrim"></div>
+      <div class="orb orb-cyan"></div>
+      <div class="orb orb-emerald"></div>
+      <div class="orb orb-rose"></div>
+    </div>
+
+    <div class="workspace">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar glass-panel">
+        <div class="sidebar-top">
+          <div class="brand">
+            <div class="brand-logo">Z</div>
+            <div>
+              <div class="brand-name">Ziomify</div>
+              <div class="brand-sub">Liquid Glass Music</div>
+            </div>
+          </div>
+
+          <nav id="desktop-nav" class="nav-list"></nav>
+
+          <div class="playlist-section">
+            <div class="playlist-header">
+              <span>PLAYLISTS</span>
+              <button id="sidebar-new-pl-btn" class="icon-btn" title="New playlist">+</button>
+            </div>
+            <form id="sidebar-new-pl-form" class="hidden new-pl-form">
+              <input id="sidebar-new-pl-input" type="text" placeholder="Playlist name..." />
+            </form>
+            <div id="sidebar-playlists" class="playlist-scroll"></div>
+          </div>
+        </div>
+
+        <button id="sidebar-profile-btn" class="profile-card">
+          <div id="sidebar-avatar" class="avatar-badge">Z</div>
+          <div class="profile-card-meta">
+            <div id="sidebar-profile-name" class="profile-card-name">Ziomify Listener</div>
+            <div class="profile-card-sub">API Keys &amp; Theme</div>
+          </div>
+        </button>
+      </aside>
+
+      <!-- Main Scrollable View -->
+      <main class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="brand-logo mobile-only">Z</div>
+            <span class="mobile-title mobile-only">Ziomify</span>
+            <div class="glass-pill desktop-badge desktop-only">
+              <span class="dot-emerald"></span>
+              <span>Ziomify · iOS/macOS Liquid Glass</span>
+            </div>
+          </div>
+
+          <button id="topbar-profile-btn" class="glass-pill profile-pill" title="Profile &amp; Settings">
+            <span id="topbar-avatar" class="avatar-sm">Z</span>
+            <span id="topbar-profile-name" class="profile-pill-name">Ziomify Listener</span>
+          </button>
+        </header>
+
+        <div id="main-content" class="main-content"></div>
+      </main>
+    </div>
+
+    <!-- Cover-Only Hidden Audio Engine -->
+    <div aria-hidden="true" class="yt-audio-engine">
+      <div id="yt-player-mount"></div>
+    </div>
+
+    <!-- Full-Screen Now Playing & Auto-Synced Lyrics Overlay -->
+    <div id="now-playing-overlay" class="now-playing hidden">
+      <div id="np-bg-blur" class="np-bg-blur"></div>
+      <div class="np-header">
+        <div class="glass-pill np-tabs">
+          <button id="np-tab-lyrics" class="np-tab active">Synced Lyrics</button>
+          <button id="np-tab-queue" class="np-tab">Up Next</button>
+        </div>
+        <button id="np-close-btn" class="glass-pill icon-circle" title="Close">✕</button>
+      </div>
+
+      <div class="np-body">
+        <div class="np-left">
+          <div class="glass-card np-cover-frame">
+            <img id="np-cover" src="./icon.svg" alt="Cover" />
+          </div>
+          <div class="np-title-row">
+            <div class="np-title-meta">
+              <h2 id="np-title">Select a track</h2>
+              <p id="np-artist"></p>
+            </div>
+            <button id="np-like-btn" class="icon-btn" title="Like">♥</button>
+          </div>
+
+          <div class="np-mobile-controls mobile-only-block">
+            <div class="seek-row">
+              <span id="np-time-cur">0:00</span>
+              <input id="np-seek" type="range" min="0" max="100" value="0" />
+              <span id="np-time-dur">0:00</span>
+            </div>
+            <div class="transport-row">
+              <button id="np-shuffle-btn" class="ctrl-btn">⇄</button>
+              <button id="np-prev-btn" class="ctrl-btn">⏮</button>
+              <button id="np-play-btn" class="play-circle-lg">▶</button>
+              <button id="np-next-btn" class="ctrl-btn">⏭</button>
+              <button id="np-repeat-btn" class="ctrl-btn">↻</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel np-right">
+          <div id="lyrics-sync-bar" class="lyrics-sync-bar hidden">
+            <span class="sync-label">Live Sync Active · Tap line to seek</span>
+            <div class="sync-controls">
+              <button id="sync-minus" class="sync-btn" title="Delay -0.5s">−</button>
+              <span id="sync-val" class="sync-val">0.0s</span>
+              <button id="sync-plus" class="sync-btn" title="Advance +0.5s">+</button>
+            </div>
+          </div>
+          <div id="np-right-scroll" class="np-right-scroll"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Mini-Player Pill -->
+    <div id="mobile-mini-player" class="glass-pill mobile-mini">
+      <div class="mobile-mini-row">
+        <button id="mobile-mini-open" class="mobile-mini-track">
+          <img id="mobile-cover" src="./icon.svg" alt="" />
+          <div class="mobile-mini-meta">
+            <div id="mobile-title" class="mobile-mini-title">Select a track</div>
+            <div id="mobile-artist" class="mobile-mini-artist">Ziomify</div>
+          </div>
+        </button>
+        <button id="mobile-like-btn" class="icon-btn" title="Like">♥</button>
+        <button id="mobile-play-btn" class="play-circle-sm" title="Play/Pause">▶</button>
+        <button id="mobile-next-btn" class="icon-btn" title="Next">⏭</button>
+      </div>
+      <div class="mobile-progress-track">
+        <div id="mobile-progress-fill" class="mobile-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Desktop Player Bar -->
+    <footer class="desktop-player glass-panel">
+      <div class="dp-left">
+        <button id="dp-cover-btn" class="dp-cover-btn" title="Open Now Playing &amp; Lyrics">
+          <img id="dp-cover" src="./icon.svg" alt="" />
+        </button>
+        <div class="dp-meta">
+          <div id="dp-title" class="dp-title">Select a track</div>
+          <div id="dp-artist" class="dp-artist">Ziomify</div>
+        </div>
+        <button id="dp-like-btn" class="icon-btn" title="Like">♥</button>
+      </div>
+
+      <div class="dp-center">
+        <div class="transport-row">
+          <button id="dp-shuffle-btn" class="ctrl-btn" title="Shuffle">⇄</button>
+          <button id="dp-prev-btn" class="ctrl-btn" title="Previous">⏮</button>
+          <button id="dp-play-btn" class="play-circle-sm" title="Play/Pause">▶</button>
+          <button id="dp-next-btn" class="ctrl-btn" title="Next">⏭</button>
+          <button id="dp-repeat-btn" class="ctrl-btn" title="Repeat">↻</button>
+        </div>
+        <div class="seek-row">
+          <span id="dp-time-cur">0:00</span>
+          <input id="dp-seek" type="range" min="0" max="100" value="0" />
+          <span id="dp-time-dur">0:00</span>
+        </div>
+      </div>
+
+      <div class="dp-right">
+        <button id="dp-lyrics-btn" class="icon-btn" title="Synced Lyrics">Lyrics</button>
+        <button id="dp-queue-btn" class="icon-btn" title="Queue">Queue</button>
+        <div class="vol-wrap">
+          <span class="vol-label">Vol</span>
+          <input id="dp-vol" type="range" min="0" max="100" value="85" />
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav id="mobile-nav" class="glass-pill mobile-nav"></nav>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

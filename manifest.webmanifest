@@ -1,0 +1,17 @@
+{
+  "name": "Ziomify",
+  "short_name": "Ziomify",
+  "description": "Personal Spotify + Apple Liquid Glass music player powered by YouTube Music",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#06070a",
+  "theme_color": "#06070a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
